@@ -4,5 +4,8 @@
   "algorithmicsuperintelligence/openevolve#615": "Resuming from a checkpoint path that didn't exist silently started a fresh run. It now raises, so a typo in the path can't quietly restart a long run from scratch.",
   "posit-dev/pointblank#593": "On PyArrow tables, segments= didn't filter, so every segment was checked against all rows, and segments='col' and pre= errored. All three now behave as on pandas and Polars.",
   "pydata/xarray#11939": "python-xxhash 4 broke the minimum-versions CI job for every PR. Pinned it there so the job tests the oldest supported versions again.",
-  "apache/hamilton#1829": "With caching on, a node returning a pandas DataFrame or Series with list, dict or set cells crashed the whole run with an unhashable-type error. Those results are now fingerprinted as unhashable, so the run goes through and the cache just logs a warning."
+  "apache/hamilton#1829": "With caching on, a node returning a pandas DataFrame or Series with list, dict or set cells crashed the whole run with an unhashable-type error. Those results are now fingerprinted as unhashable, so the run goes through and the cache just logs a warning.",
+  "StarTrail-org/LEANN#485": "Full builds skipped files with uppercase extensions like .TXT or .MD, and --file-types was case-sensitive. Extension matching is now case-insensitive, matching incremental builds and watch mode.",
+  "skrub-data/skrub#2456": "ToDatetime failed on polars timestamp strings ending in Z or +HH offsets because polars' strict %z rejected formats pandas inferred. It now maps %z to chrono's %#z for polars parsing.",
+  "feast-dev/feast#7228": "After feast teardown, the file registry still kept stale infra records, so a subsequent feast apply skipped recreating online-store tables. Teardown now removes only the torn-down project's tracked infra."
 }
