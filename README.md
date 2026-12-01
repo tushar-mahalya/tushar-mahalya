@@ -44,6 +44,8 @@ I fix bugs in the Python data and ML libraries I rely on, mostly ones that fail 
   </a>
 </p>
 
+<p align="center"><sub>11 merged PRs in 8 projects with 41.4k combined stars</sub></p>
+
 <div align="right">
 
 <details>
