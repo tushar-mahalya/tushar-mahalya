@@ -161,13 +161,14 @@ Bug fixes and enhancements I've landed in popular open-source AI and data tools.
   </a>
 </p>
 
-<p align="center"><sub>10 merged PRs in 7 projects with 38.2k combined stars · updated daily</sub></p>
+<p align="center"><sub>11 merged PRs in 8 projects with 41.4k combined stars · updated daily</sub></p>
 
 <details>
 <summary><b>All merged PRs</b></summary>
 
 | Project | Contribution | Merged |
 |:--|:--|:-:|
+| [tslearn-team/tslearn](https://github.com/tslearn-team/tslearn) | [[MRG] Ignore NaN padding of init_barycenter in dtw_barycenter_averaging](https://github.com/tslearn-team/tslearn/pull/837)<br><sub>Passing a NaN-padded series from a variable-length dataset as init_barycenter made DBA divide by zero, returning NaN rows or no barycenter at all depending on max_iter. The barycenter size is now read after the padding is stripped, and list inits work too.</sub> | Dec 2026 |
 | [algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve) | [fix(examples/algotune): validate candidates against the reference task](https://github.com/algorithmicsuperintelligence/openevolve/pull/638)<br><sub>The AlgoTune example evaluators trusted the evolved program's own is_solution, so a candidate could return garbage, rewrite its check and score full correctness. Evaluators now validate against the reference task and hand candidates a copy of the problem.</sub> | Dec 2026 |
 | [algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve) | [fix(controller): raise when checkpoint_path does not exist instead of starting fresh](https://github.com/algorithmicsuperintelligence/openevolve/pull/615)<br><sub>Resuming from a checkpoint path that didn't exist silently started a fresh run. It now raises, so a typo in the path can't quietly restart a long run from scratch.</sub> | Nov 2026 |
 | [algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve) | [fix(evaluator): give evaluations a free worker after a timeout](https://github.com/algorithmicsuperintelligence/openevolve/pull/611)<br><sub>A timed-out evaluation kept the only worker thread busy, so every program after it timed out too. Timeouts now get a fresh executor.</sub> | Nov 2026 |
