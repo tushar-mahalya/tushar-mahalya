@@ -1,0 +1,48 @@
+name: Build background panels
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [root]
+    paths:
+      - background.json
+      - scripts/build_background.py
+      - scripts/update_oss.py
+      - assets/logos/**
+      - assets/icons/**
+      - .github/workflows/background.yml
+
+permissions:
+  contents: write
+
+# One run at a time per workflow; each run builds on the latest root.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: root
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check background.json is valid JSON
+        run: python -m json.tool background.json > /dev/null
+      - run: python scripts/build_background.py
+      - name: Commit if changed
+        run: |
+          git add assets/bg-*.svg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update background panels"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          exit 1

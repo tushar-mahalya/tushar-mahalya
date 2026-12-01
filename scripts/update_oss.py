@@ -172,9 +172,7 @@ def build(prs, notes):
     ASSETS.mkdir(exist_ok=True)
     for theme in THEMES:
         (ASSETS / f"oss-{theme}.svg").write_text(svg(items, theme, avatars))
-    stars = sum(p["stars"] for p in items)
     search = "https://github.com/search?" + urllib.parse.urlencode({"q": SEARCH_QUERY, "type": "pullrequests"})
-    plural = lambda n, word: f"{n} {word}" + ("s" if n != 1 else "")
     return "\n".join([
         '<p align="center">',
         f'  <a href="{search}">',
@@ -184,9 +182,6 @@ def build(prs, notes):
         "    </picture>",
         "  </a>",
         "</p>",
-        "",
-        f'<p align="center"><sub>{plural(len(prs), "merged PR")} in {plural(len(items), "project")} '
-        f"with {short_number(stars)} combined stars</sub></p>",
         "",
         '<div align="right">',
         "",

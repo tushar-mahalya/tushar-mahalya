@@ -6,16 +6,23 @@ on:
   workflow_dispatch:
   push:
     branches: [root]
-    paths: [oss-notes.json, scripts/update_oss.py]
+    paths: [oss-notes.json, scripts/update_oss.py, .github/workflows/oss-contributions.yml]
 
 permissions:
   contents: write
+
+# One run at a time per workflow; each run builds on the latest root.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: root
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -29,4 +36,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update open-source contributions"
-          git push
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          exit 1
