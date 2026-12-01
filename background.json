@@ -15,9 +15,10 @@
           "where": "Remote",
           "current": true,
           "points": [
-            "MCP server",
-            "274 GraphQL operations as typed tools",
-            "Kubernetes"
+            "Backend Engineering",
+            "Distributed Systems",
+            "MCP Server",
+            "CQRS"
           ]
         },
         {
@@ -26,9 +27,11 @@
           "when": "Aug 2024 – Nov 2025",
           "where": "Pune, Hybrid",
           "points": [
-            "IVR intent models",
-            "Agent assist for service teams",
-            "Gemini migration"
+            "IVR Backend System",
+            "Generative AI",
+            "GraphRAG",
+            "APIs",
+            
           ]
         }
       ]
@@ -57,7 +60,9 @@
           "role": "Diploma in Programming",
           "points": [
             "Python",
-            "Database systems"
+            "Vue.js",
+            "System Design",
+            "DBMS"
           ]
         }
       ]
