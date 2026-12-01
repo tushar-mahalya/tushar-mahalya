@@ -50,8 +50,54 @@ def logo_node(path, cx, cy, size, ring, theme, clip):
     )
 
 
+GLYPHS = {
+    # 24x24 line glyphs for sub-entries that share their parent's logo (e.g. two tracks of one degree)
+    "chart": '<path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/>',
+    "code": '<path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/><path d="m13.5 6-3 12"/>',
+}
+
+
+def glyph_node(name, cx, cy, size, ring, theme):
+    """A line glyph on the same tile as logo_node, in the accent colour."""
+    t = THEMES[theme]
+    half = size / 2 + 4
+    g = size - 8
+    return (
+        f'<rect x="{cx - half}" y="{cy - half}" width="{2 * half}" height="{2 * half}" rx="{half / 2:.0f}" fill="{t["bg"]}" stroke="{ring}" stroke-width="2"/>'
+        f'<svg x="{cx - g / 2}" y="{cy - g / 2}" width="{g}" height="{g}" viewBox="0 0 24 24" fill="none" stroke="{t["accent"]}" '
+        f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{GLYPHS[name]}</svg>'
+    )
+
+
+POINT_STYLE = "text"  # "dots", "chips" or "text"
+
+
+def bullets(x, y, points, theme):
+    """One line of points under a role, as accent dots, outlined chips or plain middot-separated text."""
+    t = THEMES[theme]
+    if not points:
+        return ""
+    if POINT_STYLE == "chips":
+        out, cx = [], x
+        for p in points:
+            w = 16 + 6.3 * len(p)
+            out.append(
+                f'<rect x="{cx:.0f}" y="{y - 13}" width="{w:.0f}" height="19" rx="9.5" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+                f'<text x="{cx + w / 2:.0f}" y="{y}" class="pts" fill="{t["muted"]}" text-anchor="middle">{escape(p)}</text>'
+            )
+            cx += w + 6
+        return "".join(out)
+    if POINT_STYLE == "text":
+        return f'<text x="{x}" y="{y}" class="pts" fill="{t["muted"]}">{escape("  ·  ".join(points))}</text>'
+    spans = "".join(
+        f'<tspan fill="{t["accent"]}" dx="{0 if k == 0 else 14}">•</tspan><tspan dx="6">{escape(p)}</tspan>'
+        for k, p in enumerate(points)
+    )
+    return f'<text x="{x}" y="{y}" class="pts" fill="{t["muted"]}">{spans}</text>'
+
+
 def section(items, theme, label):
-    """Resume-style rows: logo, role, organisation and summary on the left; dates and place on the right.
+    """Resume-style rows: logo, role and organisation on the left; dates and place on the right.
 
     An entry's "children" (roles held through it, such as client engagements) sit beneath it
     in a tinted inset, indented under its text. Entries are separated by thin dividers.
@@ -69,14 +115,14 @@ def section(items, theme, label):
             logo_node(it["logo"], lx, y + logo / 2 - 4, 36, ring, theme, f"c-{theme}-{label[:3]}-{i}")
             + f'<text x="{text_x}" y="{y + 12}" class="role" fill="{t["text"]}">{escape(it["role"])}</text>'
             f'<text x="{text_x}" y="{y + 31}" class="org" fill="{t["accent"]}">{escape(it["org"])}</text>'
-            f'<text x="{text_x}" y="{y + 50}" class="what" fill="{t["muted"]}">{escape(it["what"])}</text>'
             f'<text x="{right_x}" y="{y + 12}" class="when" fill="{t["text"]}" text-anchor="end">{escape(it["when"])}</text>'
             f'<text x="{right_x}" y="{y + 31}" class="where" fill="{t["muted"]}" text-anchor="end">{escape(it.get("where", ""))}</text>'
+            + bullets(text_x, y + 51, it.get("points"), theme)
         )
-        y += 70
+        y += 72 if it.get("points") else 54
         children = it.get("children", [])
         if children:
-            row, inset = 54, 12
+            row, inset = 56, 10
             h = inset * 2 + row * len(children) - 10
             body.append(f'<rect x="{text_x - 12}" y="{y}" width="{WIDTH - text_x - 2}" height="{h}" rx="10" fill="{TILE[theme]}" stroke="{t["border"]}"/>')
             cy = y + inset
@@ -89,11 +135,15 @@ def section(items, theme, label):
                 )
                 nodes.append(elbow_y - 16)
                 body.append(
-                    logo_node(ch["logo"], text_x + 12, cy + 16, 26, ring, theme, f"c-{theme}-{label[:3]}-{i}-{j}")
-                    + f'<text x="{text_x + 40}" y="{cy + 14}" class="crole" fill="{t["text"]}">{escape(ch["role"])}</text>'
-                    f'<text x="{text_x + 40}" y="{cy + 33}" class="what" fill="{t["muted"]}">{escape(ch["what"])}</text>'
-                    f'<text x="{right_x - 14}" y="{cy + 14}" class="cwhen" fill="{t["text"]}" text-anchor="end">{escape(ch["when"])}</text>'
-                    f'<text x="{right_x - 14}" y="{cy + 33}" class="where" fill="{t["muted"]}" text-anchor="end">{escape(ch.get("where", ""))}</text>'
+                    (
+                        glyph_node(ch["glyph"], text_x + 12, cy + 16, 26, ring, theme)
+                        if "glyph" in ch
+                        else logo_node(ch["logo"], text_x + 12, cy + 16, 26, ring, theme, f"c-{theme}-{label[:3]}-{i}-{j}")
+                    )
+                    + f'<text x="{text_x + 40}" y="{cy + 13}" class="crole" fill="{t["text"]}">{escape(ch["role"])}</text>'
+                    + bullets(text_x + 40, cy + 32, ch.get("points"), theme)
+                    + f'<text x="{right_x - 14}" y="{cy + 13}" class="cwhen" fill="{t["muted"]}" text-anchor="end">'
+                    f'{escape(" · ".join(filter(None, [ch.get("when", ""), ch.get("where", "")])))}</text>'
                 )
                 cy += row
             y += h + 14
@@ -105,7 +155,7 @@ def section(items, theme, label):
     style = (
         ".role{font-size:15px;font-weight:600}.org{font-size:13px;font-weight:600}.what{font-size:12.5px}"
         ".when{font-size:12.5px;font-weight:600}.where{font-size:12px}.crole{font-size:13.5px;font-weight:600}"
-        ".cwhen{font-size:12px;font-weight:600}"
+        ".cwhen{font-size:12px;font-weight:600}.pts{font-size:12px}"
     )
     return frame(height, theme, "".join(body), label, style)
 

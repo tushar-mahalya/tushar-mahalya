@@ -7,22 +7,29 @@
       "role": "Associate Engineer, Generative AI / ML",
       "org": "Ascendion · Full-time",
       "where": "Pune, Hybrid",
-      "what": "LLM, RAG and MCP systems for enterprise clients",
       "children": [
         {
           "logo": "assets/logos/cisco.svg",
-          "current": true,
           "role": "IT Engineer · Cisco Systems",
           "when": "Nov 2025 – Present",
           "where": "Remote",
-          "what": "MCP server that exposes 274 GraphQL operations as typed tools for LLM agents"
+          "current": true,
+          "points": [
+            "MCP server",
+            "274 GraphQL operations as typed tools",
+            "Kubernetes"
+          ]
         },
         {
           "logo": "assets/logos/citi.svg",
           "role": "Developer Senior · Citi",
           "when": "Aug 2024 – Nov 2025",
           "where": "Pune, Hybrid",
-          "what": "LLM services for the IVR and customer service teams, on FastAPI, Neo4j and pgvector"
+          "points": [
+            "IVR intent models",
+            "Agent assist for service teams",
+            "Gemini migration"
+          ]
         }
       ]
     }
@@ -31,10 +38,29 @@
     {
       "logo": "assets/logos/iit-madras.png",
       "when": "2022 – 2025",
-      "role": "Dual Diploma in Data Science and Programming",
+      "role": "Dual Diploma",
       "org": "Indian Institute of Technology Madras",
       "where": "Chennai",
-      "what": "Statistics, machine learning, deep learning, databases and Python"
+      "children": [
+        {
+          "glyph": "chart",
+          "role": "Diploma in Data Science",
+          "points": [
+            "Statistics",
+            "Business data management",
+            "Machine learning",
+            "Deep learning"
+          ]
+        },
+        {
+          "glyph": "code",
+          "role": "Diploma in Programming",
+          "points": [
+            "Python",
+            "Database systems"
+          ]
+        }
+      ]
     },
     {
       "logo": "assets/logos/csjmu.png",
@@ -42,7 +68,12 @@
       "role": "B.Sc. in Electronics",
       "org": "DAV College (CSJMU)",
       "where": "Kanpur",
-      "what": "Circuits, digital electronics, microprocessors and embedded systems"
+      "points": [
+        "Circuits",
+        "Digital electronics",
+        "Microprocessors",
+        "Embedded systems"
+      ]
     }
   ],
   "stack": [

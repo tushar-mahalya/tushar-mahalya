@@ -84,7 +84,7 @@ I fix bugs in the Python data and ML libraries I rely on, mostly ones that fail 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/bg-education-dark.svg">
-    <img alt="Education: Dual Diploma in Data Science and Programming, IIT Madras (2022 to 2025); B.Sc. in Electronics, DAV College, CSJMU (2018 to 2021)" src="assets/bg-education-light.svg" width="840">
+    <img alt="Education: Dual Diploma in Data Science and Programming, IIT Madras (2022 to 2025), covering a Diploma in Data Science and a Diploma in Programming; B.Sc. in Electronics, DAV College, CSJMU (2018 to 2021)" src="assets/bg-education-light.svg" width="840">
   </picture>
 </p>
 
