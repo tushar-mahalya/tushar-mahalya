@@ -95,6 +95,6 @@ I fix bugs in the Python data and ML libraries I rely on, mostly ones that fail 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/bg-stack-dark.svg">
-    <img alt="Tech stack. LLMs and agents: LangChain, LangGraph, MCP, LlamaIndex, Hugging Face, vLLM, Gemini, Vertex AI; Retrieval and data: pgvector, Qdrant, Neo4j, MongoDB, Redis; Backend and infra: FastAPI, Pydantic, GraphQL, Celery, Docker, Kubernetes, AWS; Python and ML: Python, PyTorch, scikit-learn, TensorFlow, Keras, MLflow" src="assets/bg-stack-light.svg" width="840">
+    <img alt="Tech stack. AI, ML and DL: PyTorch, TensorFlow, scikit-learn, Hugging Face, LangGraph, LangChain, LlamaIndex, vLLM; Backend: Python, FastAPI, Pydantic, GraphQL, MCP, SQLAlchemy; Data: pandas, NumPy, pgvector, Qdrant, Neo4j, MongoDB, Redis; Infra and MLOps: Docker, Kubernetes, AWS, Vertex AI, MLflow, GitHub Actions, OpenTelemetry, Prometheus, Grafana; Agentic harness: Claude Code, Codex, OpenCode, Antigravity, Herdr" src="assets/bg-stack-light.svg" width="840">
   </picture>
 </p>

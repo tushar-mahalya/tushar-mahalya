@@ -23,7 +23,7 @@ ICONS = ASSETS / "icons"
 WIDTH = 840
 FONT = "text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}"
 TILE = {"light": "#f6f8fa", "dark": "#161b22"}
-FALLBACK_COLOR = {"aws": "#232F3E"}
+FALLBACK_COLOR = {"aws": "#232F3E", "openai": "#000000", "opencode": "#000000"}
 
 
 def frame(height, theme, body, label, style):
@@ -125,6 +125,8 @@ def icon(slug, x, y, size, theme):
     color = fill.group(1) if fill else FALLBACK_COLOR.get(slug, THEMES[theme]["text"])
     if theme == "dark" and luminance(color) < 0.3:
         color = THEMES["dark"]["text"]
+    if theme == "light" and luminance(color) > 0.88:
+        color = THEMES["light"]["text"]
     if theme == "dark":
         inner = inner.replace('fill="#252F3E"', f'fill="{THEMES["dark"]["text"]}"')
     inner = re.sub(r'id="([^"]+)"', rf'id="\1-{theme}"', inner)
@@ -132,9 +134,20 @@ def icon(slug, x, y, size, theme):
     return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="{view}" fill="{color}">{inner}</svg>'
 
 
+def app_icon(slug, x, y, size, theme):
+    """A raster app icon that is already a tile, clipped to the same rounded square as the others."""
+    data = base64.b64encode((ICONS / f"{slug}.png").read_bytes()).decode()
+    clip = f"app-{theme}-{slug}"
+    return (
+        f'<clipPath id="{clip}"><rect x="{x}" y="{y}" width="{size}" height="{size}" rx="11"/></clipPath>'
+        f'<image href="data:image/png;base64,{data}" x="{x}" y="{y}" width="{size}" height="{size}" clip-path="url(#{clip})"/>'
+        f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="11" fill="none" stroke="{THEMES[theme]["border"]}"/>'
+    )
+
+
 def stack(theme):
     t = THEMES[theme]
-    row, top, left, slot, tile = 84, 20, 176, 80, 44
+    row, top, left, slot, tile = 84, 20, 168, 72, 44
     height = top * 2 + row * len(DATA["stack"]) - 14
     body = []
     for r, (group, items) in enumerate(DATA["stack"]):
@@ -143,9 +156,15 @@ def stack(theme):
         for i, (slug, name) in enumerate(items):
             x = left + i * slot + (slot - tile) / 2
             body.append(
-                f'<rect x="{x}" y="{y}" width="{tile}" height="{tile}" rx="11" fill="{TILE[theme]}" stroke="{t["border"]}"/>'
-                + icon(slug, x + 11, y + 11, 22, theme)
-                + f'<text x="{x + tile / 2}" y="{y + tile + 16}" class="name" fill="{t["muted"]}" text-anchor="middle">{escape(name)}</text>'
+                (
+                    app_icon(slug, x, y, tile, theme)
+                    if (ICONS / f"{slug}.png").exists()
+                    else f'<rect x="{x}" y="{y}" width="{tile}" height="{tile}" rx="11" fill="{TILE[theme]}" stroke="{t["border"]}"/>'
+                    + icon(slug, x + 11, y + 11, 22, theme)
+                )
+                + f'<text x="{x + tile / 2}" y="{y + tile + 16}" class="name" fill="{t["muted"]}" text-anchor="middle"'
+                + (f' textLength="{slot - 6}" lengthAdjust="spacingAndGlyphs"' if len(name) * 6 > slot - 6 else "")
+                + f'>{escape(name)}</text>'
             )
     style = ".label{font-size:12.5px;font-weight:600}.name{font-size:11px}"
     names = "; ".join(f"{g}: " + ", ".join(n for _, n in items) for g, items in DATA["stack"])

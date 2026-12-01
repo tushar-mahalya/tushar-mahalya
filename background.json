@@ -46,9 +46,10 @@
     }
   ],
   "stack": [
-    ["LLMs and agents", [["langchain", "LangChain"], ["langgraph", "LangGraph"], ["modelcontextprotocol", "MCP"], ["llamaindex", "LlamaIndex"], ["huggingface", "Hugging Face"], ["vllm", "vLLM"], ["googlegemini", "Gemini"], ["googlecloud", "Vertex AI"]]],
-    ["Retrieval and data", [["postgresql", "pgvector"], ["qdrant", "Qdrant"], ["neo4j", "Neo4j"], ["mongodb", "MongoDB"], ["redis", "Redis"]]],
-    ["Backend and infra", [["fastapi", "FastAPI"], ["pydantic", "Pydantic"], ["graphql", "GraphQL"], ["celery", "Celery"], ["docker", "Docker"], ["kubernetes", "Kubernetes"], ["aws", "AWS"]]],
-    ["Python and ML", [["python", "Python"], ["pytorch", "PyTorch"], ["scikitlearn", "scikit-learn"], ["tensorflow", "TensorFlow"], ["keras", "Keras"], ["mlflow", "MLflow"]]]
+    ["AI, ML and DL", [["pytorch", "PyTorch"], ["tensorflow", "TensorFlow"], ["scikitlearn", "scikit-learn"], ["huggingface", "Hugging Face"], ["langgraph", "LangGraph"], ["langchain", "LangChain"], ["llamaindex", "LlamaIndex"], ["vllm", "vLLM"]]],
+    ["Backend", [["python", "Python"], ["fastapi", "FastAPI"], ["pydantic", "Pydantic"], ["graphql", "GraphQL"], ["modelcontextprotocol", "MCP"], ["sqlalchemy", "SQLAlchemy"]]],
+    ["Data", [["pandas", "pandas"], ["numpy", "NumPy"], ["postgresql", "pgvector"], ["qdrant", "Qdrant"], ["neo4j", "Neo4j"], ["mongodb", "MongoDB"], ["redis", "Redis"]]],
+    ["Infra and MLOps", [["docker", "Docker"], ["kubernetes", "Kubernetes"], ["aws", "AWS"], ["googlecloud", "Vertex AI"], ["mlflow", "MLflow"], ["githubactions", "GitHub Actions"], ["opentelemetry", "OpenTelemetry"], ["prometheus", "Prometheus"], ["grafana", "Grafana"]]],
+    ["Agentic harness", [["claude", "Claude Code"], ["codex", "Codex"], ["opencode", "OpenCode"], ["antigravity", "Antigravity"], ["herdr", "Herdr"]]]
   ]
 }
