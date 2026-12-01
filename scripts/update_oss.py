@@ -34,7 +34,7 @@ ASSETS = ROOT / "assets"
 START, END = "<!-- OSS:START -->", "<!-- OSS:END -->"
 SEARCH_QUERY = f"is:pr is:merged author:{USERNAME} -user:{USERNAME}"
 
-COLUMNS, CARD_W, CARD_H, GAP = 3, 272, 132, 12
+COLUMNS, CARD_W, CARD_H, GAP = 3, 272, 100, 12
 THEMES = {
     "light": {"bg": "#ffffff", "border": "#d0d7de", "text": "#1f2328", "muted": "#59636e", "accent": "#1a7f37", "chip": "#dafbe1"},
     "dark": {"bg": "#0d1117", "border": "#30363d", "text": "#e6edf3", "muted": "#9198a1", "accent": "#3fb950", "chip": "#12261e"},
@@ -110,9 +110,6 @@ def projects(prs):
 def card(project, x, y, theme, avatar):
     t = THEMES[theme]
     count = len(project["prs"])
-    latest = project["prs"][0]
-    merged = datetime.strptime(latest["pull_request"]["merged_at"][:10], "%Y-%m-%d").strftime("%b %Y")
-    title = escape(truncate(latest["title"], 38))
     clip = f"clip-{theme}-{x}-{y}"
     logo = (
         f'<clipPath id="{clip}"><rect x="{x + 16}" y="{y + 16}" width="36" height="36" rx="8"/></clipPath>'
@@ -130,8 +127,6 @@ def card(project, x, y, theme, avatar):
         f'<text x="{x + CARD_W - 16}" y="{y + 80}" class="stars" fill="{t["muted"]}" text-anchor="end">★ {short_number(project["stars"])}</text>'
         f'<rect x="{x + 16}" y="{y + 66}" width="{chip_w:.0f}" height="20" rx="10" fill="{t["chip"]}"/>'
         f'<text x="{x + 23}" y="{y + 80}" class="chip" fill="{t["accent"]}">{chip}</text>'
-        f'<text x="{x + 16}" y="{y + 106}" class="title" fill="{t["text"]}">{title}</text>'
-        f'<text x="{x + 16}" y="{y + 122}" class="meta" fill="{t["muted"]}">latest · {merged}</text>'
         f"</g>"
     )
 
@@ -191,14 +186,18 @@ def build(prs, notes):
         "</p>",
         "",
         f'<p align="center"><sub>{plural(len(prs), "merged PR")} in {plural(len(items), "project")} '
-        f"with {short_number(stars)} combined stars · updated daily</sub></p>",
+        f"with {short_number(stars)} combined stars</sub></p>",
+        "",
+        '<div align="right">',
         "",
         "<details>",
-        "<summary><b>All merged PRs</b></summary>",
+        "<summary>All merged PRs</summary>",
         "",
         table(items, notes),
         "",
         "</details>",
+        "",
+        "</div>",
     ])
 
 

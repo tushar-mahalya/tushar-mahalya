@@ -1,0 +1,54 @@
+{
+  "experience": [
+    {
+      "logo": "assets/logos/ascendion.png",
+      "when": "Jul 2024 – Present",
+      "current": true,
+      "role": "Associate Engineer, Generative AI / ML",
+      "org": "Ascendion · Full-time",
+      "where": "Pune, Hybrid",
+      "what": "LLM, RAG and MCP systems for enterprise clients",
+      "children": [
+        {
+          "logo": "assets/logos/cisco.svg",
+          "current": true,
+          "role": "IT Engineer · Cisco Systems",
+          "when": "Nov 2025 – Present",
+          "where": "Remote",
+          "what": "MCP server that exposes 274 GraphQL operations as typed tools for LLM agents"
+        },
+        {
+          "logo": "assets/logos/citi.svg",
+          "role": "Developer Senior · Citi",
+          "when": "Aug 2024 – Nov 2025",
+          "where": "Pune, Hybrid",
+          "what": "LLM services for the IVR and customer service teams, on FastAPI, Neo4j and pgvector"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "logo": "assets/logos/iit-madras.png",
+      "when": "2022 – 2025",
+      "role": "Dual Diploma in Data Science and Programming",
+      "org": "Indian Institute of Technology Madras",
+      "where": "Chennai",
+      "what": "Statistics, machine learning, deep learning, databases and Python"
+    },
+    {
+      "logo": "assets/logos/csjmu.png",
+      "when": "2018 – 2021",
+      "role": "B.Sc. in Electronics",
+      "org": "DAV College (CSJMU)",
+      "where": "Kanpur",
+      "what": "Circuits, digital electronics, microprocessors and embedded systems"
+    }
+  ],
+  "stack": [
+    ["LLMs and agents", [["langchain", "LangChain"], ["langgraph", "LangGraph"], ["modelcontextprotocol", "MCP"], ["llamaindex", "LlamaIndex"], ["huggingface", "Hugging Face"], ["vllm", "vLLM"], ["googlegemini", "Gemini"], ["googlecloud", "Vertex AI"]]],
+    ["Retrieval and data", [["postgresql", "pgvector"], ["qdrant", "Qdrant"], ["neo4j", "Neo4j"], ["mongodb", "MongoDB"], ["redis", "Redis"]]],
+    ["Backend and infra", [["fastapi", "FastAPI"], ["pydantic", "Pydantic"], ["graphql", "GraphQL"], ["celery", "Celery"], ["docker", "Docker"], ["kubernetes", "Kubernetes"], ["aws", "AWS"]]],
+    ["Python and ML", [["python", "Python"], ["pytorch", "PyTorch"], ["scikitlearn", "scikit-learn"], ["tensorflow", "TensorFlow"], ["keras", "Keras"], ["mlflow", "MLflow"]]]
+  ]
+}

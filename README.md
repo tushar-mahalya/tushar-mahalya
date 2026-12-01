@@ -1,155 +1,38 @@
-<div align="center">
+# Tushar Sharma
 
-> *"The best way to understand intelligence is to build it."*
-> 
-> **— Geoffrey Hinton**
+I build LLM and retrieval systems: answers grounded in cited sources, retrieval that respects permissions, and the infrastructure around them. I'm an AI Engineer at Ascendion, working on the backend of a voice assistant that resolves customer queries for a global bank, built on Neo4j, pgvector, Vertex AI and FastAPI.
 
-# Hi, I'm Tushar Sharma
+[Website](https://tusharsharma.dpdns.org/) · [LinkedIn](https://www.linkedin.com/in/tushar-5harma/) · [Email](mailto:tusharmahalya@gmail.com)
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&duration=3000&pause=1000&color=6B7280&center=true&vCenter=true&random=false&width=500&lines=Data+Scientist+%7C+AI+Engineer;GenAI+Developer+%7C+ML/DL+Engineer;Building+Intelligent+Systems" alt="Typing SVG" />
+## Things I've built
 
-### Building scalable data systems & intelligent ML pipelines
+<p align="center">
+<a href="https://github.com/tushar-mahalya/archlens"><img src="https://raw.githubusercontent.com/tushar-mahalya/archlens/main/site/og.png" alt="Archlens" width="400" height="210"></a>
+<a href="https://github.com/tushar-mahalya/kdev"><img src="https://raw.githubusercontent.com/tushar-mahalya/kdev/main/docs/assets/social-preview.png" alt="kdev" width="400" height="210"></a>
+<br>
+<a href="https://github.com/tushar-mahalya/ledger_rag"><img src="assets/build-ledger-rag.svg" alt="Ledger RAG" width="400" height="210"></a>
+<a href="https://github.com/tushar-mahalya/Jan-Setu"><img src="assets/build-jan-setu.svg" alt="Jan Setu" width="400" height="210"></a>
+</p>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-4B5563?style=for-the-badge&logo=googlechrome&logoColor=white)](https://tushar-5harma.netlify.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/tushar-5harma/)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:tusharmahalya@gmail.com)
-[![Resume](https://img.shields.io/badge/Resume-10B981?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/)
+<div align="right">
+
+<details>
+<summary>About these projects</summary>
+
+| Project | What it is |
+|:--|:--|
+| [Archlens](https://github.com/tushar-mahalya/archlens) | Architecture docs for AI coding agents that stay in step with the code. In a 72-session benchmark, agents using it needed 31% fewer input tokens at 32% lower cost than with no docs. |
+| [kdev](https://github.com/tushar-mahalya/kdev) | A Kaggle notebook as a remote dev box you can SSH or VS Code into, with files that persist between sessions. <code>uv tool install kdev-cli</code> |
+| [Ledger RAG](https://github.com/tushar-mahalya/ledger_rag) | Evidence-first RAG over financial disclosures: hybrid retrieval in Qdrant, server-side tenant permissions, and an answer gate that abstains on uncited paragraphs. |
+| [Jan Setu](https://github.com/tushar-mahalya/Jan-Setu) | Turns a WhatsApp voice note or web form into a routed, deduplicated municipal grievance. A five-person course project. |
+
+</details>
 
 </div>
 
----
+## Open source
 
-## About Me
-
-I'm an **AI Engineer** focused on building scalable, production-ready intelligent systems — specializing in ML/DL, LLM applications & RAG pipelines. I believe in building clean, reproducible, and scalable solutions not just models that work, but **systems that last**.
-
-```python
-class TusharSharma:
-    def __init__(self):
-        self.role = "AI Engineer"
-        self.education = "Advanced Diploma in Data Science @ IIT Madras"
-        self.currently_learning = ["LLMOps", "Multi-Agent Orchestration"]
-        self.interests = ["LLM Serving", "Edge AI & computing", "Sovereign AI"]
-    
-    def get_current_focus(self):
-        return {
-            "🎯": "Building production-ready ML pipelines",
-            "☁️": "Designing AI automation workflows",
-            "🧊": "Exploring Advanced Agentic Design Patterns",
-            "🤖": "Experimenting with LLM applications and Advanced RAG"
-        }
-```
----
-
-## Tech Stack
-
-<table align="center">
-  <tr>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" width="65"/><br>Python
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" width="65"/><br>SQL
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" width="65"/><br>PostgreSQL
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" width="65"/><br>MongoDB
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/keras/keras-original.svg" width="65"/><br>Keras
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tensorflow/tensorflow-original.svg" width="65"/><br>Tensorflow
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/scikitlearn/scikitlearn-original.svg" width="65"/><br>SKLearn
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/pytorch/pytorch-original.svg" width="65"/><br>PyTorch
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/langchain-color.png" width="65"/><br>LangChain
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/anaconda/anaconda-original.svg" width="65"/><br>Anaconda
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/llamaindex-color.png" width="65"/><br>LlamaIndex
-    </td>
-    <td align="center" width="96">
-      <img src="https://docs.haystack.deepset.ai/img/logo.svg" width="65"/><br>Haystack
-    </td>
-    <td align="center" width="96">
-      <img src="https://github.com/vllm-project/media-kit/blob/main/vLLM-Logo.png" width="65"/><br>vLLM
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/deepset-ai/haystack-integrations/main/logos/pinecone.png" width="65"/><br>Pinecone
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/neo4j/neo4j-original.svg" width="65"/><br>Neo4j
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg" width="65"/><br>Redis
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="96">
-      <img src="https://cdn.simpleicons.org/mlflow/0194E2" width="65"/><br>MLflow
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" width="65"/><br>Docker
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/fastapi/fastapi-original.svg" width="65"/><br>FastAPI
-    </td>
-    <td align="center" width="96">
-      <img src="https://avatars.githubusercontent.com/u/58386951?s=65" width="65"/><br>Lightning
-    </td>
-    <td align="center" width="96">
-      <img src="https://avatars.githubusercontent.com/u/170677839?s=65" width="65"/><br>CrewAI
-    </td>
-    <td align="center" width="96">
-      <img src="https://huggingface.co/front/assets/huggingface_logo.svg" width="65"/><br>HuggingFace
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" width="65"/><br>Linux
-    </td>
-    <td align="center" width="96">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" width="65"/><br>Git
-    </td>
-  </tr>
-</table>
-
----
-
-## 🏆 Highlights
-
-```yaml
-education:
-  current: "Advanced Diploma in Data Science @ IIT Madras"
-  bachelor: "B.Sc. in Electronics @ DAV College"
-
-experience:
-  - role: "Ascendion | CitiBank"
-    tech: ["Neo4j", "PGVector", "Vertex AI", "Fast API"]
-    focus: "Building AI based IVR Backend for resolving customer queries usign LLMs"
-  
-certifications:
-  - "DSPy: Build and Optimize Agentic Apps @ DataBricks(DeepLearning.AI)"
-  - "Agentic AI @ DeepLearning.AI "
-  - "Model Context Protocol: Advanced Topics @ Anthropic"
-  - "Machine Learning Specialization @ Stanford University(Coursera)"
-```
-
----
-
-## Open Source Contributions
-
-Bug fixes and enhancements I've landed in popular open-source AI and data tools.
+I fix bugs in the Python data and ML libraries I rely on, mostly ones that fail silently or return wrong results.
 
 <!-- OSS:START -->
 <p align="center">
@@ -161,10 +44,12 @@ Bug fixes and enhancements I've landed in popular open-source AI and data tools.
   </a>
 </p>
 
-<p align="center"><sub>11 merged PRs in 8 projects with 41.4k combined stars · updated daily</sub></p>
+<p align="center"><sub>11 merged PRs in 8 projects with 41.4k combined stars</sub></p>
+
+<div align="right">
 
 <details>
-<summary><b>All merged PRs</b></summary>
+<summary>All merged PRs</summary>
 
 | Project | Contribution | Merged |
 |:--|:--|:-:|
@@ -181,48 +66,35 @@ Bug fixes and enhancements I've landed in popular open-source AI and data tools.
 | [pydata/xarray](https://github.com/pydata/xarray) | [Pin python-xxhash<4 in the min-versions environment](https://github.com/pydata/xarray/pull/11939)<br><sub>python-xxhash 4 broke the minimum-versions CI job for every PR. Pinned it there so the job tests the oldest supported versions again.</sub> | Nov 2026 |
 
 </details>
-<!-- OSS:END -->
-
----
-
-## GitHub Analytics
-
-<p align="center">
-  <img src="http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=tushar-mahalya&theme=react" height="160px" />
-  <img src="http://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=tushar-mahalya&theme=react" height="160px" />
-</p>
-<p align="center">
-  <img src="http://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=tushar-mahalya&theme=react&utcOffset=8" height="300px" />
-  <img src="https://github-readme-streak-stats.herokuapp.com?user=tushar-mahalya&theme=react&hide_border=true&background=0D1117&ring=58A6FF&fire=58A6FF&currStreakLabel=58A6FF" height="300px" />
-</p>
-
----
-
-## Let's Connect
-
-I'm always excited to discuss **AI systems**, **Agentic Workflows** and collaborate for any **Data Science Competitions**, or **open-source collaboration**. Whether you're building something innovative or want to exchange ideas about intelligent systems, let's connect!
-
-<div align="center">
-
-<p align="center">
-  <a href="https://tushar-5harma.netlify.app/">
-    <img src="https://img.shields.io/badge/PORTFOLIO-VISIT_WEBSITE-4B5563?style=for-the-badge" alt="Portfolio"/>
-  </a>
-  <a href="https://www.linkedin.com/in/tushar-5harma/">
-    <img src="https://img.shields.io/badge/LINKEDIN-CONNECT-4B5563?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>
-  <a href="mailto:tusharmahalya@gmail.com">
-    <img src="https://img.shields.io/badge/EMAIL-GET_IN_TOUCH-4B5563?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
-  </a>
-  <a href="https://drive.google.com">
-    <img src="https://img.shields.io/badge/RESUME-VIEW_PDF-4B5563?style=for-the-badge" alt="Resume"/>
-  </a>
-</p>
-
-<br>
-
-![Profile Views](https://komarev.com/ghpvc/?username=tushar-mahalya&color=6B7280&style=flat-square&label=Profile+Views)
 
 </div>
+<!-- OSS:END -->
 
+## Background
 
+### Experience
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/bg-experience-dark.svg">
+    <img alt="Experience: Associate Engineer, Generative AI / ML at Ascendion (Jul 2024 to present, full-time, Pune), serving Cisco Systems as IT Engineer (Nov 2025 to present, remote) and Citi as Developer Senior (Aug 2024 to Nov 2025)" src="assets/bg-experience-light.svg" width="840">
+  </picture>
+</p>
+
+### Education
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/bg-education-dark.svg">
+    <img alt="Education: Dual Diploma in Data Science and Programming, IIT Madras (2022 to 2025); B.Sc. in Electronics, DAV College, CSJMU (2018 to 2021)" src="assets/bg-education-light.svg" width="840">
+  </picture>
+</p>
+
+### Tech stack
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/bg-stack-dark.svg">
+    <img alt="Tech stack. LLMs and agents: LangChain, LangGraph, MCP, LlamaIndex, Hugging Face, vLLM, Gemini, Vertex AI; Retrieval and data: pgvector, Qdrant, Neo4j, MongoDB, Redis; Backend and infra: FastAPI, Pydantic, GraphQL, Celery, Docker, Kubernetes, AWS; Python and ML: Python, PyTorch, scikit-learn, TensorFlow, Keras, MLflow" src="assets/bg-stack-light.svg" width="840">
+  </picture>
+</p>
