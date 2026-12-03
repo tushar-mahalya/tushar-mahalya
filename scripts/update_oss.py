@@ -33,6 +33,9 @@ NOTES = ROOT / "oss-notes.json"
 ASSETS = ROOT / "assets"
 START, END = "<!-- OSS:START -->", "<!-- OSS:END -->"
 SEARCH_QUERY = f"is:pr is:merged author:{USERNAME} -user:{USERNAME}"
+# Repos owned by a person whose project has its own GitHub account: use that
+# account's avatar as the card logo instead of the maintainer's photo.
+LOGO_ACCOUNTS = {"WenjieDu/PyPOTS": "PyPOTS"}
 
 COLUMNS, CARD_W, CARD_H, GAP = 3, 272, 100, 12
 THEMES = {
@@ -139,7 +142,7 @@ def svg(items, theme, avatars):
     for i, project in enumerate(items):
         x = (i % COLUMNS) * (CARD_W + GAP)
         y = (i // COLUMNS) * (CARD_H + GAP)
-        cards.append(card(project, x, y, theme, avatars.get(project["owner"], "")))
+        cards.append(card(project, x, y, theme, avatars.get(project["repo"], "")))
     style = (
         "text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}"
         ".owner{font-size:12px}.name{font-size:16px;font-weight:600}.stars{font-size:12px}"
@@ -168,7 +171,7 @@ def build(prs, notes):
     if not prs:
         return "_Contributions coming soon._"
     items = projects(prs)
-    avatars = {p["owner"]: avatar_data_uri(p["owner"]) for p in items}
+    avatars = {p["repo"]: avatar_data_uri(LOGO_ACCOUNTS.get(p["repo"], p["owner"])) for p in items}
     ASSETS.mkdir(exist_ok=True)
     for theme in THEMES:
         (ASSETS / f"oss-{theme}.svg").write_text(svg(items, theme, avatars))
