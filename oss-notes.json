@@ -11,5 +11,6 @@
   "algorithmicsuperintelligence/openevolve#638": "The AlgoTune example evaluators trusted the evolved program's own is_solution, so a candidate could return garbage, rewrite its check and score full correctness. Evaluators now validate against the reference task and hand candidates a copy of the problem.",
   "tslearn-team/tslearn#837": "Passing a NaN-padded series from a variable-length dataset as init_barycenter made DBA divide by zero, returning NaN rows or no barycenter at all depending on max_iter. The barycenter size is now read after the padding is stripped, and list inits work too.",
   "StarTrail-org/LEANN#503": "Chat backends read the token count from responses that don't have to include one, so a valid reply without usage data came back as an error, and leann react treated that error as its final answer. The reply is now returned either way.",
-  "WenjieDu/PyPOTS#1003": "plot_data crashed with a TypeError whenever the grid had a single row or column, the natural choice for a few features. The axes are now always a 2-D grid, so any shape works."
+  "WenjieDu/PyPOTS#1003": "plot_data crashed with a TypeError whenever the grid had a single row or column, the natural choice for a few features. The axes are now always a 2-D grid, so any shape works.",
+  "WenjieDu/PyPOTS#1008": "plot_data never drew its \"time\" axis label, and it changed the global font size for every figure made after it. The label now goes on the lowest panel of each column, and the font size only applies inside the plot."
 }
