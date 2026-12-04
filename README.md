@@ -51,6 +51,36 @@ I fix bugs in the Python data and ML libraries I rely on, mostly ones that fail 
 
 | Project | Contribution | Merged |
 |:--|:--|:-:|
+| [docanchor/docanchor](https://github.com/docanchor/docanchor) | [chore: move the website to docanchor/docanchor-docs](https://github.com/docanchor/docanchor/pull/14) | Dec 2026 |
+| [docanchor/docanchor](https://github.com/docanchor/docanchor) | [refactor!: rename archlens to docanchor](https://github.com/docanchor/docanchor/pull/13) | Dec 2026 |
+| [docanchor/docanchor](https://github.com/docanchor/docanchor) | [chore: adopt practices from upstream open-source projects](https://github.com/docanchor/docanchor/pull/9) | Nov 2026 |
+| [docanchor/docanchor](https://github.com/docanchor/docanchor) | [ci: require the license/cla check on main](https://github.com/docanchor/docanchor/pull/8) | Nov 2026 |
+| [docanchor/docanchor](https://github.com/docanchor/docanchor) | [chore: stop tracking local wrangler state](https://github.com/docanchor/docanchor/pull/6) | Nov 2026 |
+| [docanchor/docanchor](https://github.com/docanchor/docanchor) | [test: turn off git auto-maintenance in the pre-commit gate tests](https://github.com/docanchor/docanchor/pull/5) | Nov 2026 |
+| [docanchor/docanchor](https://github.com/docanchor/docanchor) | [chore: add CodeRabbit review and a contributor license agreement](https://github.com/docanchor/docanchor/pull/4) | Nov 2026 |
+| [docanchor/docanchor](https://github.com/docanchor/docanchor) | [feat: release 0.3.0 with living docs, agent context, and learn mode](https://github.com/docanchor/docanchor/pull/2) | Nov 2026 |
+| [docanchor/docanchor](https://github.com/docanchor/docanchor) | [chore: add open-source governance, hooks, and rulesets](https://github.com/docanchor/docanchor/pull/1) | Nov 2026 |
+| [Ledger-RAG/ledger-rag](https://github.com/Ledger-RAG/ledger-rag) | [feat(voice): per-stage reply latency for ADR 0006 gate 5](https://github.com/Ledger-RAG/ledger-rag/pull/5) | Dec 2026 |
+| [Ledger-RAG/ledger-rag](https://github.com/Ledger-RAG/ledger-rag) | [Voice: ADR 0006 gates 2 and 3 tests, live-gates runbook](https://github.com/Ledger-RAG/ledger-rag/pull/3) | Dec 2026 |
+| [Ledger-RAG/ledger-rag](https://github.com/Ledger-RAG/ledger-rag) | [ci: enforce module boundaries with import-linter](https://github.com/Ledger-RAG/ledger-rag/pull/2) | Dec 2026 |
+| [Ledger-RAG/ledger-rag](https://github.com/Ledger-RAG/ledger-rag) | [test: fix two CI timing flakes (web run timings, engine shutdown wait)](https://github.com/Ledger-RAG/ledger-rag/pull/4) | Dec 2026 |
+| [Ledger-RAG/ledger-rag](https://github.com/Ledger-RAG/ledger-rag) | [ci: run each job only when its inputs change](https://github.com/Ledger-RAG/ledger-rag/pull/1) | Dec 2026 |
+| [docanchor/docanchor-docs](https://github.com/docanchor/docanchor-docs) | [docs: note that creating the pages project needs --force](https://github.com/docanchor/docanchor-docs/pull/1) | Dec 2026 |
+| [kdev-cli/kdev](https://github.com/kdev-cli/kdev) | [build(deps): skip TypeScript major bumps for the website](https://github.com/kdev-cli/kdev/pull/57) | Dec 2026 |
+| [kdev-cli/kdev](https://github.com/kdev-cli/kdev) | [chore: point project links at the kdev-cli organization](https://github.com/kdev-cli/kdev/pull/58) | Dec 2026 |
+| [kdev-cli/kdev](https://github.com/kdev-cli/kdev) | [chore: adopt practices from upstream open-source projects and archlens](https://github.com/kdev-cli/kdev/pull/52) | Nov 2026 |
+| [kdev-cli/kdev](https://github.com/kdev-cli/kdev) | [build(deps): update certifi, filelock and virtualenv to patched versions](https://github.com/kdev-cli/kdev/pull/50) | Nov 2026 |
+| [kdev-cli/kdev](https://github.com/kdev-cli/kdev) | [chore: use the Apache-based CLA, matching archlens](https://github.com/kdev-cli/kdev/pull/49) | Nov 2026 |
+| [kdev-cli/kdev](https://github.com/kdev-cli/kdev) | [chore: add CodeRabbit review config and a contributor license agreement](https://github.com/kdev-cli/kdev/pull/48) | Nov 2026 |
+| [kdev-cli/kdev](https://github.com/kdev-cli/kdev) | [feat: a live home screen, one consistent terminal UI, faster and safer commands](https://github.com/kdev-cli/kdev/pull/47) | Nov 2026 |
+| [kdev-cli/kdev](https://github.com/kdev-cli/kdev) | [Fix concurrent starts to share one notebook session](https://github.com/kdev-cli/kdev/pull/33) | Sep 2026 |
+| [kdev-cli/kdev](https://github.com/kdev-cli/kdev) | [ci: attest exactly the wheel and sdist](https://github.com/kdev-cli/kdev/pull/13) | Sep 2026 |
+| [kdev-cli/kdev](https://github.com/kdev-cli/kdev) | [chore: release 0.1.4](https://github.com/kdev-cli/kdev/pull/12) | Sep 2026 |
+| [kdev-cli/kdev](https://github.com/kdev-cli/kdev) | [feat: sign every release's build provenance; a fuller security policy](https://github.com/kdev-cli/kdev/pull/11) | Sep 2026 |
+| [kdev-cli/kdev](https://github.com/kdev-cli/kdev) | [chore: add Scorecard, a citation file, Discussions links and a social preview](https://github.com/kdev-cli/kdev/pull/6) | Sep 2026 |
+| [kdev-cli/kdev](https://github.com/kdev-cli/kdev) | [docs: PyPI badges in the install section](https://github.com/kdev-cli/kdev/pull/5) | Sep 2026 |
+| [kdev-cli/kdev](https://github.com/kdev-cli/kdev) | [build: publish to PyPI as kdev-cli](https://github.com/kdev-cli/kdev/pull/4) | Sep 2026 |
+| [kdev-cli/kdev](https://github.com/kdev-cli/kdev) | [feat: publish to PyPI with Trusted Publishing (0.1.3)](https://github.com/kdev-cli/kdev/pull/3) | Sep 2026 |
 | [WenjieDu/PyPOTS](https://github.com/WenjieDu/PyPOTS) | [Label the time axis and keep the font size local in plot_data](https://github.com/WenjieDu/PyPOTS/pull/1008)<br><sub>plot_data never drew its "time" axis label, and it changed the global font size for every figure made after it. The label now goes on the lowest panel of each column, and the font size only applies inside the plot.</sub> | Dec 2026 |
 | [WenjieDu/PyPOTS](https://github.com/WenjieDu/PyPOTS) | [Fix plot_data crashing when the grid has a single row or column](https://github.com/WenjieDu/PyPOTS/pull/1003)<br><sub>plot_data crashed with a TypeError whenever the grid had a single row or column, the natural choice for a few features. The axes are now always a 2-D grid, so any shape works.</sub> | Dec 2026 |
 | [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN) | [fix(chat): return the completion when a chat response has no usage](https://github.com/StarTrail-org/LEANN/pull/503)<br><sub>Chat backends read the token count from responses that don't have to include one, so a valid reply without usage data came back as an error, and leann react treated that error as its final answer. The reply is now returned either way.</sub> | Dec 2026 |
