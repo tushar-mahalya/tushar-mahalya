@@ -1,7 +1,8 @@
 """Rebuild the open-source contributions section of README.md.
 
-Finds every merged pull request by USERNAME in repositories USERNAME doesn't
-own, groups them by project, and writes:
+Finds every merged pull request by USERNAME in repositories that neither
+USERNAME nor one of OWN_ORGS (USERNAME's own project orgs) owns, groups them by
+project, and writes:
 
 - assets/oss-light.svg and assets/oss-dark.svg: a grid of project cards (logo,
   stars, merged PR count, latest PR), shown with <picture> so it follows the
@@ -32,7 +33,12 @@ README = ROOT / "README.md"
 NOTES = ROOT / "oss-notes.json"
 ASSETS = ROOT / "assets"
 START, END = "<!-- OSS:START -->", "<!-- OSS:END -->"
-SEARCH_QUERY = f"is:pr is:merged author:{USERNAME} -user:{USERNAME}"
+# Orgs that hold USERNAME's own projects. Their PRs are not open-source
+# contributions to other people's work, so they stay out of this section.
+OWN_ORGS = ("docanchor", "kdev-cli", "Ledger-RAG")
+SEARCH_QUERY = " ".join(
+    [f"is:pr is:merged author:{USERNAME} -user:{USERNAME}"] + [f"-org:{org}" for org in OWN_ORGS]
+)
 # Repos owned by a person whose project has its own GitHub account: use that
 # account's avatar as the card logo instead of the maintainer's photo.
 LOGO_ACCOUNTS = {"WenjieDu/PyPOTS": "PyPOTS"}
