@@ -51,6 +51,7 @@ I fix bugs in the Python data and ML libraries I rely on, mostly ones that fail 
 
 | Project | Contribution | Merged |
 |:--|:--|:-:|
+| [unionai-oss/pandera](https://github.com/unionai-oss/pandera) | [fix(ibis): avoid notnull() that compiles to invalid SQL with sqlglot>=30.34](https://github.com/unionai-oss/pandera/pull/2701) | Dec 2026 |
 | [pydata/xarray](https://github.com/pydata/xarray) | [Don't pass reduction kwargs to coord_func in Coarsen reductions](https://github.com/pydata/xarray/pull/11938) | Dec 2026 |
 | [pydata/xarray](https://github.com/pydata/xarray) | [Pin python-xxhash<4 in the min-versions environment](https://github.com/pydata/xarray/pull/11939)<br><sub>python-xxhash 4 broke the minimum-versions CI job for every PR. Pinned it there so the job tests the oldest supported versions again.</sub> | Nov 2026 |
 | [WenjieDu/PyPOTS](https://github.com/WenjieDu/PyPOTS) | [Label the time axis and keep the font size local in plot_data](https://github.com/WenjieDu/PyPOTS/pull/1008)<br><sub>plot_data never drew its "time" axis label, and it changed the global font size for every figure made after it. The label now goes on the lowest panel of each column, and the font size only applies inside the plot.</sub> | Dec 2026 |
