@@ -14,5 +14,6 @@
   "WenjieDu/PyPOTS#1003": "plot_data crashed with a TypeError whenever the grid had a single row or column, the natural choice for a few features. The axes are now always a 2-D grid, so any shape works.",
   "WenjieDu/PyPOTS#1008": "plot_data never drew its \"time\" axis label, and it changed the global font size for every figure made after it. The label now goes on the lowest panel of each column, and the font size only applies inside the plot.",
   "pydata/xarray#11938": "Coarsen reductions passed their keyword arguments to the coordinate reductions too, so coarsen(...).sum(min_count=1) or std(ddof=1) raised a TypeError on any array with a coordinate along the coarsened dimension. The arguments now go only to the data reduction.",
-  "unionai-oss/pandera#2701": "sqlglot 30.34 started rendering ibis's notnull() as IS (NOT NULL), which DuckDB rejects and SQLite silently gets wrong, turning pandera's ibis CI red. The ibis checks now use ~isnull(), which compiles correctly with any sqlglot."
+  "unionai-oss/pandera#2701": "sqlglot 30.34 started rendering ibis's notnull() as IS (NOT NULL), which DuckDB rejects and SQLite silently gets wrong, turning pandera's ibis CI red. The ibis checks now use ~isnull(), which compiles correctly with any sqlglot.",
+  "apache/hamilton#1840": "PrintLn stored each node's start time under its task id but deleted it under the bare node name, so every Parallelizable/Collect dataflow using it crashed with a KeyError. It now deletes the entry under the key it was stored with."
 }
