@@ -22,5 +22,9 @@
   "StarTrail-org/LEANN#587": "When a model wrote a tool call in a slightly different form, leann react gave up without searching and returned the model's own reasoning as the answer. The agent now shows the model the formats it can read and lets it try again.",
   "StarTrail-org/LEANN#588": "Building an index skipped any folder whose name was the start of a submodule path, so src was dropped because of src/vendor/zlib. Submodule paths are now compared whole.",
   "StarTrail-org/LEANN#589": "prebuild_bm25 was ignored when building from your own embeddings, so keyword search failed if the index sat in a read-only folder. The BM25 index is now written at build time there too.",
-  "feast-dev/feast#7427": "The SQLite online store kept whatever was written last, so materializing an older window or a late push rolled features back to stale values. A row is now only replaced by one with the same or a newer event time."
+  "feast-dev/feast#7427": "The SQLite online store kept whatever was written last, so materializing an older window or a late push rolled features back to stale values. A row is now only replaced by one with the same or a newer event time.",
+  "uber/causalml#1175": "The dashed \"Random\" line in lift plots climbed from 0, so it understated what random targeting gives you. Lift is an average, so the line is now flat at the overall lift; gain and Qini plots are unchanged.",
+  "WenjieDu/PyPOTS#1021": "pypots-cli evaluate couldn't read the results that the anomaly detectors' own predict() returns. It now accepts them and flattens the labels to match.",
+  "WenjieDu/PyPOTS#1022": "The config that pypots-cli model config generates couldn't be used by pypots-cli train, because defaults like the optimizer were written as Python class text. They are now written in a form train can read, or left to the model's own default.",
+  "scikit-learn-contrib/category_encoders#658": "On pandas 3, WOEEncoder and the binary JamesSteinEncoder raised a TypeError on ordinary 0/1 targets backed by pyarrow. The target check now converts the values to NumPy first, so they encode like any other integer target."
 }
