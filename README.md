@@ -51,6 +51,7 @@ I fix bugs in the Python data and ML libraries I rely on, mostly ones that fail 
 
 | Project | Contribution | Merged |
 |:--|:--|:-:|
+| [narwhals-dev/narwhals](https://github.com/narwhals-dev/narwhals) | [fix: sample from all rows on the PyArrow backend](https://github.com/narwhals-dev/narwhals/pull/4383) | Dec 2026 |
 | [uber/causalml](https://github.com/uber/causalml) | [Draw the random baseline of lift plots flat at the overall lift](https://github.com/uber/causalml/pull/1175)<br><sub>The dashed "Random" line in lift plots climbed from 0, so it understated what random targeting gives you. Lift is an average, so the line is now flat at the overall lift; gain and Qini plots are unchanged.</sub> | Dec 2026 |
 | [WenjieDu/PyPOTS](https://github.com/WenjieDu/PyPOTS) | [fix(cli): write loadable defaults in the model config template](https://github.com/WenjieDu/PyPOTS/pull/1022)<br><sub>The config that pypots-cli model config generates couldn't be used by pypots-cli train, because defaults like the optimizer were written as Python class text. They are now written in a form train can read, or left to the model's own default.</sub> | Dec 2026 |
 | [WenjieDu/PyPOTS](https://github.com/WenjieDu/PyPOTS) | [fix(cli): evaluate anomaly detection results saved by predict()](https://github.com/WenjieDu/PyPOTS/pull/1021)<br><sub>pypots-cli evaluate couldn't read the results that the anomaly detectors' own predict() returns. It now accepts them and flattens the labels to match.</sub> | Dec 2026 |
